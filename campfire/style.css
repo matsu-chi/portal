@@ -1,0 +1,360 @@
+body{
+    margin:0;
+
+    background:
+    radial-gradient(circle at center,
+    #2b1a0f 0%,
+    #120d0a 40%,
+    #000000 100%);
+
+    color:white;
+
+    font-family:'Press Start 2P', cursive;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    overflow:hidden;
+}
+
+h1{
+
+    margin-bottom:40px;
+
+    font-size:28px;
+
+    letter-spacing:4px;
+
+    color:#ffe5a3;
+
+    text-align:center;
+
+    text-shadow:
+        0 0 8px #ffae42,
+        0 0 18px #ff7b00,
+        0 0 35px rgba(255,120,0,.5);
+}
+
+#campfire{
+    position:relative;
+
+    width:min(300px,80vw);
+    height:min(300px,80vw);
+
+    filter:
+        drop-shadow(0 0 20px #ffae42)
+        drop-shadow(0 0 40px #ff7b00);
+
+    animation:glow 2.5s ease-in-out infinite;
+}
+
+@keyframes glow{
+
+    0%,100%{
+        filter:
+        drop-shadow(0 0 20px #ffae42)
+        drop-shadow(0 0 40px #ff7b00);
+    }
+
+    50%{
+        filter:
+        drop-shadow(0 0 28px #ffc04d)
+        drop-shadow(0 0 55px #ff7b00);
+    }
+
+}
+
+#log{
+
+    position:absolute;
+
+    width:180px;
+
+    left:50%;
+
+    bottom:20px;
+
+    transform:translateX(-50%);
+
+    image-rendering:pixelated;
+
+    z-index:1;
+}
+
+#fire{
+
+    position:absolute;
+
+    width:150px;
+
+    left:50%;
+
+    bottom:40px;
+
+    transform:translateX(-50%);
+
+    image-rendering:pixelated;
+
+    z-index:2;
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    opacity:.15;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+    }
+
+    to{
+        opacity:.45;
+    }
+
+}
+
+/* WATCHING */
+
+#watching{
+
+    margin-top:35px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:12px;
+}
+
+#watchLabel{
+
+    font-size:10px;
+
+    color:#cfcfcf;
+
+    letter-spacing:3px;
+
+    opacity:.75;
+
+    text-shadow:
+        0 0 6px rgba(255,255,255,.15);
+}
+
+#timer{
+
+    font-size:22px;
+
+    color:#ffffff;
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 10px rgba(255,180,80,.4),
+        0 0 20px rgba(255,120,0,.25);
+}
+
+#message{
+
+    margin-top:18px;
+
+    height:18px;
+
+    font-size:9px;
+
+    color:#ffe7b5;
+
+    opacity:0;
+
+    transition:opacity 1.5s;
+
+    text-align:center;
+
+    letter-spacing:2px;
+
+    text-shadow:0 0 6px rgba(255,180,80,.4);
+}
+
+#message.show{
+
+    opacity:1;
+}
+
+#planet{
+    position:fixed;
+
+    top:15%;
+
+    left:110%;
+
+    width:80px;
+
+    image-rendering:pixelated;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    z-index:0;
+
+    filter: drop-shadow(0 0 12px rgba(255,255,255,.35));
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px){
+
+    body{
+        padding:20px;
+        box-sizing:border-box;
+    }
+
+    h1{
+        font-size:18px;
+        letter-spacing:2px;
+        margin-bottom:20px;
+    }
+
+    #campfire{
+        width:220px;
+        height:220px;
+    }
+
+    #log{
+        width:140px;
+        bottom:15px;
+    }
+
+    #fire{
+        width:115px;
+        bottom:28px;
+    }
+
+    #watching{
+        margin-top:20px;
+    }
+
+    #watchLabel{
+        font-size:8px;
+    }
+
+    #timer{
+        font-size:18px;
+    }
+
+    #message{
+        font-size:8px;
+        width:90%;
+        line-height:1.5;
+        text-align:center;
+    }
+
+    #planet{
+        max-width:70px !important;
+    }
+
+}
+
+#musicButton{
+    position:fixed;
+
+    bottom:20px;
+    right:20px;
+
+    width:48px;
+    height:48px;
+
+    cursor:pointer;
+
+    opacity:.6;
+
+    transition:.3s;
+
+    z-index:100;
+}
+
+#musicButton:hover{
+
+    opacity:1;
+
+    transform:scale(1.08);
+
+}
+
+#musicButton img{
+
+    width:100%;
+    image-rendering:pixelated;
+
+}
+
+#musicButton.off{
+
+    opacity:.25;
+
+    filter:grayscale(100%);
+
+}
+
+#musicButton:not(.off){
+    filter:drop-shadow(0 0 8px #ffb347);
+}
+
+#homeButton{
+
+    position:fixed;
+
+    top:20px;
+    left:20px;
+
+    padding:10px 14px;
+
+    font-family:'Press Start 2P', cursive;
+    font-size:10px;
+
+    color:#ffe5a3;
+    text-decoration:none;
+
+    border:2px solid rgba(255,180,80,.4);
+
+    background:rgba(0,0,0,.25);
+
+    transition:.25s;
+
+    z-index:100;
+
+}
+
+#homeButton:hover{
+
+    background:rgba(255,180,80,.15);
+
+    border-color:#ffb347;
+
+    box-shadow:0 0 12px rgba(255,180,80,.5);
+
+}
